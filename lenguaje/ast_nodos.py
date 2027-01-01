@@ -149,3 +149,70 @@ def imprimir_arbol(nodo, nivel):
         print (f"{espacios}Operacion: {nodo.operador}")
         imprimir_arbol(nodo.izquierda, nivel + 1)
         imprimir_arbol(nodo.derecha, nivel + 1)
+
+
+
+class texto(Expresion):
+    def __init__(self, valor):
+        self.valor = valor
+
+    def evaluar(self, variables):
+        return self.valor
+
+
+
+
+class operacion_unaria(Expresion):
+    def __init__(self, operador, operando):
+        self.operador = operador
+        self.operando = operando
+
+class menos_unario(operacion_unaria):
+    def evaluar(self, variables):
+        valor = self.operando.evaluar(variables)
+        if isinstance(valor, int):
+            return -valor
+        else:
+            raise RuntimeError("Se esperaba un entero")
+
+class negacion_logica(operacion_unaria):
+    def evaluar(self,variables):
+        valor = self.operando.evaluar(variables)
+        if valor in (0, ""):
+            return 1
+        else:
+            return 0
+
+class llamada_funcion(Expresion):
+    def __init__(self, nombre, argumentos):
+        self.nombre = nombre
+        self.argumentos = argumentos
+
+    def evaluar(self, variables):
+        pass
+
+
+
+
+class salto(Sentencia):
+    def __init__(self, etiqueta):
+        self.etiqueta = etiqueta
+
+    def ejecutar(self, variables):
+        pass
+
+class salto_condicional(Sentencia):
+    def __init__(self, condicion, etiqueta):
+        self.condicion = condicion
+        self.etiqueta = etiqueta
+
+    def ejecutar(self, variables):
+        pass
+
+class llamada_accion(Sentencia):
+    def __init__(self, nombre, argumentos):
+        self.nombre = nombre
+        self.argumentos = argumentos
+
+    def ejecutar(self, variables):
+        pass
